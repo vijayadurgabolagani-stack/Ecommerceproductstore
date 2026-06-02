@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- BANNER -->
+<div class="banner">
+    <div class="overlay">
+        <h1>Mega Million Sale🔥</h1>
+        <p>Up To 80% OFF On Electronics</p>
+        <button>Shop Now</button>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+    <img class="product-image" src="{{ product.image }}">
+
+    <button class="wishlist">🤍</button>
+
+    <div class="card-content">
+
+        <h3>{{ product.name }}</h3>
+
+        <div>
+            <span class="price">₹{{ product.price }}</span>
+            <span class="old-price">₹{{ product.old_price }}</span>
+        </div>
+
+        <div class="rating">
+            ⭐ {{ product.rating }}
+        </div>
+
+        <!-- ✅ ADD TO CART BUTTON CONNECTED -->
+        <a href="/cart/add/{{ product.id }}/">
+            <button class="add-btn">
+                Add to Cart
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center; margin-top:30px;">
+    Your Cart 🛒
+</h2>
+
+<div style="width:80%; margin:auto; margin-top:30px;">
+
+{% for item in cart_items %}
+
+<div style="
+display:flex;
+align-items:center;
+justify-content:space-between;
+border:1px solid #ddd;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+background:#fff;
+">
+
+    <img src="{{ item.image }}" width="100">
+
+    <div style="flex:1; margin-left:20px;">
+        <h3>{{ item.product_name }}</h3>
+        <p>Price: ₹{{ item.price }}</p>
+        <p>Quantity: {{ item.quantity }}</p>
+    </div>
+
+    <div>
+        <h3>
+            ₹{{ item.total_price }}
+        </h3>
+    </div>
+
+</div>
+
+{% empty %}
+
+<h3 style="text-align:center;">
+    Cart is empty 😢
+</h3>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

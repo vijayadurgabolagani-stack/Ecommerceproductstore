@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Products</h2>
+
+{% for product in products %}
+    <div>
+        <h3>{{ product.name }}</h3>
+        <p>Price: ₹{{ product.price }}</p>
+        <a href="/product/{{ product.id }}/">View</a>
+    </div>
+    <hr>
+{% endfor %}
+
+{% endblock %}

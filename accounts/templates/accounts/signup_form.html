@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+    width: 400px;
+    margin: auto;
+    margin-top: 50px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background-color: #ffffff;
+">
+
+    <h2 style="text-align:center;">Signup 📝</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username:</label><br>
+        {{ form.username }}<br><br>
+
+        <label>Email:</label><br>
+        {{ form.email }}<br><br>
+
+        <label>Password:</label><br>
+        {{ form.password }}<br><br>
+
+        <label>Phone:</label><br>
+        {{ form.phone }}<br><br>
+
+        <label>Address:</label><br>
+        {{ form.address }}<br><br>
+
+        <button type="submit" style="
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        ">
+            Sign Up
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
